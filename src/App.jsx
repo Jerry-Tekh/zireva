@@ -9,6 +9,7 @@ import Register from './pages/Register.jsx';
 import Account from './pages/Account.jsx';
 import MyTickets from './pages/MyTickets.jsx';
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx';
+import OrganizerEvents from './pages/OrganizerEvents.jsx';
 import OrganizerEvent from './pages/OrganizerEvent.jsx';
 import Scanner from './pages/Scanner.jsx';
 import AdminOverview from './pages/AdminOverview.jsx';
@@ -106,6 +107,7 @@ export default function App() {
             <Route path="/account" element={<Account />} />
             <Route path="/tickets" element={<MyTickets />} />
             <Route path="/organizer" element={<RequireRole roles={['organizer', 'super_admin']}><OrganizerDashboard /></RequireRole>} />
+            <Route path="/organizer/events" element={<RequireRole roles={['organizer', 'super_admin']}><OrganizerEvents /></RequireRole>} />
             <Route path="/organizer/events/:id" element={<RequireRole roles={['organizer', 'super_admin']}><OrganizerEvent /></RequireRole>} />
             <Route path="/scan" element={<RequireRole roles={['event_staff', 'super_admin']}><Scanner /></RequireRole>} />
             <Route path="/admin/overview" element={<RequireRole roles={['super_admin']}><AdminOverview /></RequireRole>} />

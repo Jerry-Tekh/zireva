@@ -17,7 +17,7 @@ const ROLE_LINKS = {
   ],
   organizer: [
     { to: '/organizer', label: 'Overview', icon: 'overview', end: true },
-    { to: '/organizer#events', label: 'Events', icon: 'calendar' },
+    { to: '/organizer/events', label: 'Events', icon: 'calendar' },
     { to: '/tickets', label: 'My tickets', icon: 'ticket' },
     { to: '/account', label: 'Account', icon: 'person' },
   ],
@@ -28,7 +28,7 @@ const ROLE_LINKS = {
   ],
   super_admin: [
     { to: '/admin/overview', label: 'Platform overview', icon: 'overview', end: true },
-    { to: '/organizer#events', label: 'Events', icon: 'calendar' },
+    { to: '/organizer/events', label: 'Events', icon: 'calendar' },
     { to: '/scan', label: 'Ticket scanner', icon: 'scan', end: true },
     { to: '/admin/users', label: 'Users', icon: 'group' },
     { to: '/tickets', label: 'My tickets', icon: 'ticket' },
@@ -139,7 +139,7 @@ export default function DashboardLayout() {
             const [path, hash] = to.split('#');
             const active = location.pathname === path
               ? (hash ? location.hash === `#${hash}` : !location.hash)
-              : to === '/organizer#events' && location.pathname.startsWith('/organizer/events/');
+              : to === '/organizer/events' && location.pathname.startsWith('/organizer/events');
             return (
               <Link
                 key={to}
