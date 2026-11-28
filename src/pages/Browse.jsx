@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { apiGet } from '../lib/api';
+import { messageFor } from '../lib/errors';
 import { heroFor } from '../lib/images';
 import { EventCardsSkeleton } from '../components/LoadingSkeleton.jsx';
 
@@ -124,7 +125,7 @@ export default function Browse() {
   const [dateFilter, setDateFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('');
 
-  const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
+  const { data, isLoading, isFetching, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
     queryKey: ['events'],
     queryFn: ({ pageParam }) => apiGet(`/events?page=${pageParam}&pageSize=${PAGE}`),
     initialPageParam: 1,
@@ -217,7 +218,14 @@ export default function Browse() {
         </div>
 
         {error ? (
-          <div className="empty-state compact"><span className="eyebrow">Events unavailable</span><h3>Upcoming events could not load.</h3><p>Check the API connection and try again.</p></div>
+          <div className="empty-state compact" role="alert">
+            <span className="eyebrow">EVENTS TEMPORARILY UNAVAILABLE</span>
+            <h3>Couldn’t load events.</h3>
+            <p>{messageFor(error)}</p>
+            <button type="button" className="ghost" onClick={() => refetch()} disabled={isFetching}>
+              {isFetching ? 'Trying again…' : 'Try again'}
+            </button>
+          </div>
         ) : isLoading ? (
           <div className="market-carousel-skeleton" aria-hidden="true"><i /><i /><i /></div>
         ) : !hasFeatured ? (
@@ -258,7 +266,7 @@ export default function Browse() {
         {categoryFilter && <button type="button" className="browse-filter-reset" onClick={() => setCategoryFilter('')}>Clear {categoryFilter} filter</button>}
 
       {isLoading && <EventCardsSkeleton count={3} />}
-      {error && <p className="muted">Could not load events.</p>}
+      {error && <p className="muted" role="status">Event listings are temporarily unavailable.</p>}
 
       {!isLoading && !error && !hasEvents ? (
         <div className="empty-state">
