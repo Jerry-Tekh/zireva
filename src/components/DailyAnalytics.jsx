@@ -84,7 +84,7 @@ export default function DailyAnalytics({ daily, ticketCategories = [], showCateg
 
       <details className="daily-data-details">
         <summary>View daily analytics as a table</summary>
-        <div className="table-card">
+        <div className="table-card daily-data-table-scroll" role="region" aria-label="Daily analytics table" tabIndex="0">
           <table>
             <thead>
               <tr><th scope="col">UTC date</th><th scope="col">Gross sales</th><th scope="col">Refunds</th><th scope="col">Tickets sold</th><th scope="col">Attendance</th></tr>
