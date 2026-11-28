@@ -62,4 +62,6 @@
   .platform-period button { width: 100%; }
   .platform-period button { justify-content: center; }
   .platform-health-services { width: 100%; gap: 8px 16px; }
+  .platform-trends { padding: 12px !important; }
+  .platform-trends .daily-chart-figure { padding: 9px; }
 }

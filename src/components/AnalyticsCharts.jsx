@@ -24,7 +24,7 @@ const dateLabel = (date) => new Date(`${date}T00:00:00.000Z`).toLocaleDateString
 export function DailyBarChart({ daily, firstKey, secondKey, firstLabel, secondLabel, formatValue, formatAxisValue }) {
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={daily} accessibilityLayer margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
+      <BarChart data={daily} accessibilityLayer margin={{ top: 8, right: 6, bottom: 4, left: 0 }}>
         <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
         <XAxis
           dataKey="day"
@@ -39,7 +39,7 @@ export function DailyBarChart({ daily, firstKey, secondKey, firstLabel, secondLa
           tick={{ fill: 'var(--muted)', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
-          width={68}
+          width={48}
         />
         <Tooltip
           labelFormatter={dateLabel}

@@ -1,0 +1,26 @@
+.wallet-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 40px) 20px;
+  text-align: center;
+}
+.wallet-empty h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.15;
+}
+.wallet-empty p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.wallet-empty .btn { margin-top: 2px; }
+
+@media (max-width: 620px) {
+  .wallet-empty { gap: 10px; padding: 24px 16px; }
+  .wallet-empty h1 { font-size: 1.45rem; }
+  .wallet-empty p { font-size: 0.78rem; }
+}

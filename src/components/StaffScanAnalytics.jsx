@@ -150,7 +150,7 @@ export default function StaffScanAnalytics() {
           </div>
           <details className="staff-scan-daily">
             <summary>View daily totals</summary>
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" aria-label="Daily scan totals" tabIndex="0">
               <table>
                 <thead>
                   <tr>

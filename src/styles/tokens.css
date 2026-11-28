@@ -864,7 +864,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   font-size: 0.72rem;
 }
 
-.staff-scan-analytics { display: grid; gap: 18px; }
+.staff-scan-analytics { display: grid; gap: 18px; min-width: 0; }
+.staff-scan-analytics > *,
+.staff-scan-daily { min-width: 0; max-width: 100%; }
 .staff-scan-analytics-heading h2 { margin-top: 4px; }
 .staff-scan-period { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
 .staff-scan-period label { flex: 1 1 180px; }
@@ -1384,8 +1386,19 @@ html:has(.landing-shell) { scroll-behavior: smooth; }
   .landing-shell .explore-section .event-card { grid-template-columns: 102px minmax(0, 1fr); }
   .landing-shell .explore-section .event-card-body { padding: 11px; }
 }
-.staff-scan-daily .table-wrap { margin-top: 12px; }
-.staff-scan-daily table { min-width: 760px; }
+.staff-scan-daily .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.staff-scan-daily .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.staff-scan-daily table { width: max-content; min-width: 760px; }
 .dashboard-health { display: inline-flex; align-items: center; gap: 12px; }
 .dashboard-health .health-pill { white-space: nowrap; }
 
@@ -2657,8 +2670,10 @@ html:has(.landing-shell) { scroll-behavior: smooth; }
 .wallet-group-heading > .muted { font-size: .75rem; }
 .wallet-page .ticket-card { grid-template-columns: minmax(0,1.45fr) minmax(260px,.8fr); overflow: hidden; }
 .wallet-page .ticket-media { min-height: 190px; border-radius: 12px 12px 0 0; background-position: center; }
-.wallet-page .wallet-ticket-list { align-items: start; gap: 14px; padding: 16px; }
-.wallet-page .wallet-ticket { min-width: 100px; padding: 10px; border: 1px solid #edf1ed; border-radius: 10px; background: #fff; }
+.wallet-page .wallet-ticket-list { align-items: start; justify-content: center; gap: 14px; padding: 16px; }
+.wallet-page .wallet-ticket { width: min(100%, 220px); min-width: 0; justify-items: center; padding: 10px; border: 1px solid #edf1ed; border-radius: 10px; background: #fff; text-align: center; }
+.wallet-ticket .qr-box { max-width: 100%; justify-self: center; }
+.wallet-ticket .qr-box img { display: block; width: min(180px, 68vw); max-width: 100%; height: auto; image-rendering: pixelated; }
 .wallet-order-details { border-color: #edf1ed; background: #fff; }
 .wallet-empty { display: grid; justify-items: center; gap: 12px; max-width: 680px; margin: 8px auto 0; padding: clamp(28px,6vw,58px) 24px !important; text-align: center; }
 .wallet-empty h2 { margin: 0; font-size: clamp(1.5rem,3.2vw,2rem); letter-spacing: -.045em; }
@@ -4044,7 +4059,7 @@ button.danger,
 .event-shell .order-ticket-copy p { margin-top: 7px; color: #a1a69f; font-size: .68rem; }
 .event-shell .order-ticket-copy .badge.ok { border: 1px solid #315538; color: #b9e3bd; background: #17251a; }
 .event-shell .order-ticket-qr { display: flex; min-width: 0; align-items: center; justify-content: center; padding: 14px; border-left: 1px dashed #424842; background: #fff; }
-.event-shell .order-ticket-qr img { display: block; width: min(100%,180px); height: auto; image-rendering: pixelated; }
+.event-shell .order-ticket-qr img { display: block; width: min(100%,180px); max-width: 100%; height: auto; image-rendering: pixelated; }
 .event-shell .order-ticket-qr [role="status"] { color: #29312b; font-size: .68rem; text-align: center; }
 .event-shell .loading-skeleton { --skeleton-base: #171a17; --skeleton-highlight: #252925; }
 .event-shell .loading-skeleton--confirmation { border-color: #303530; background: #141614; }
@@ -4061,11 +4076,13 @@ button.danger,
   .event-shell .nav-authenticated .nav-email { display: block; width: clamp(78px,10vw,130px); overflow: hidden; color: #a1a69f; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
   .event-shell .nav-authenticated .nav-utilities > button { min-width: 70px; min-height: 38px; padding: 0 11px; border-radius: 7px; white-space: nowrap; font-size: .69rem; }
 }
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .event-shell .order-confirmation-copy { align-items: flex-start; flex-direction: column; gap: 14px; }
   .event-shell .order-ticket-card { grid-template-columns: minmax(0,1fr); }
   .event-shell .order-ticket-copy { min-height: 150px; }
   .event-shell .order-ticket-qr { min-height: 190px; border-top: 1px dashed #424842; border-left: 0; }
+  .wallet-page .wallet-ticket-list { justify-content: center; padding: 12px 8px; }
+  .wallet-page .wallet-ticket { width: min(100%, 220px); }
 }
 @media (max-width: 900px) {
   .event-shell .nav-primary .nav-link { justify-content: flex-start; border-color: transparent !important; color: #d0d3cf !important; background: transparent !important; }

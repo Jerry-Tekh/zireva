@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiGet } from '../lib/api';
@@ -7,6 +7,7 @@ import { listMyRefundRequests, requestRefund } from '../lib/refundApi';
 import { messageFor } from '../lib/errors';
 import QrCode from '../components/QrCode.jsx';
 import { RowsSkeleton, TicketWalletSkeleton } from '../components/LoadingSkeleton.jsx';
+import './MyTickets.css';
 
 const money = (cents) => `$${(cents / 100).toFixed(2)}`;
 const dateTime = (value) => {
@@ -74,11 +75,11 @@ export default function MyTickets() {
   }
   if (!orders.length) {
     return (
-      <div className="panel reveal wallet-empty" style={{ padding: '54px 24px', textAlign: 'center' }}>
+      <div className="panel reveal wallet-empty">
         <span className="eyebrow">Your tickets</span>
-        <h1 style={{ marginTop: 12 }}>Nothing here yet.</h1>
+        <h1>Nothing here yet.</h1>
         <Link className="btn primary" to="/#all-events">Explore upcoming events</Link>
-        <p className="muted" style={{ marginTop: 10 }}>No tickets yet — browse events to grab some, and your QR tickets will live here.</p>
+        <p className="muted">No tickets yet. Browse events to find one, and your QR tickets will appear here.</p>
       </div>
     );
   }
@@ -134,8 +135,8 @@ export default function MyTickets() {
                       </span>
                       <h3 style={{ color: '#fff', marginTop: 14 }}>{order.event_title}</h3>
                       <p className="mono" style={{ marginTop: 8, color: 'rgba(255, 255, 255, 0.84)', fontSize: '0.78rem' }}>
-                        {order.category_name} · {order.quantity} ticket{order.quantity === 1 ? '' : 's'} · {money(order.amount_cents)}
-                        {order.event_starts_at ? ` · ${dateTime(order.event_starts_at)}` : ''}
+                        {order.category_name} Â· {order.quantity} ticket{order.quantity === 1 ? '' : 's'} Â· {money(order.amount_cents)}
+                        {order.event_starts_at ? ` Â· ${dateTime(order.event_starts_at)}` : ''}
                       </p>
                     </div>
                   </div>
@@ -164,7 +165,7 @@ export default function MyTickets() {
                         <li key={refund.id}>
                           <p>
                             <span className="badge">{refund.status}</span>
-                            <span className="muted"> · Submitted {dateTime(refund.created_at)}</span>
+                            <span className="muted"> Â· Submitted {dateTime(refund.created_at)}</span>
                           </p>
                           {refund.reviewer_note && <p className="muted">Reviewer note: {refund.reviewer_note}</p>}
                           {refund.reviewed_at && <p className="muted">Reviewed {dateTime(refund.reviewed_at)}</p>}
@@ -173,7 +174,7 @@ export default function MyTickets() {
                       ))}
                     </ol>
                   ) : refundRequests.isLoading ? (
-                    <p className="muted">Checking refund history…</p>
+                    <p className="muted">Checking refund historyâ€¦</p>
                   ) : <p className="muted">No refund requests for this order.</p>}
 
                   {pendingRefund ? (
@@ -199,7 +200,7 @@ export default function MyTickets() {
                         type="submit"
                         disabled={isSubmitting || !(reasonByOrder[order.id] ?? '').trim()}
                       >
-                        {isSubmitting ? 'Requesting…' : 'Request refund'}
+                        {isSubmitting ? 'Requestingâ€¦' : 'Request refund'}
                       </button>
                     </form>
                   ) : null}
