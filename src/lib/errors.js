@@ -17,6 +17,18 @@ const MESSAGES = {
 };
 
 export function messageFor(e) {
-  if (e instanceof ApiError) return MESSAGES[e.code] ?? e.message;
+  if (e instanceof ApiError) {
+    if (MESSAGES[e.code]) return MESSAGES[e.code];
+    if (e.status === 0 || e.code === 'NETWORK') {
+      return 'We couldn’t connect to Zireva. Check your internet connection and try again.';
+    }
+    if ([502, 503, 504].includes(e.status)) {
+      return 'Zireva is having trouble reaching the server. Please try again in a moment.';
+    }
+    if (e.status >= 500) {
+      return 'Something went wrong on our side. Please try again shortly.';
+    }
+    return e.message || 'Something went wrong. Please try again.';
+  }
   return 'Something went wrong. Please try again.';
 }

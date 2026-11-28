@@ -89,7 +89,10 @@ http.interceptors.response.use(
       } catch { /* refresh failed — fall through to surface the original 401 */ }
     }
     const e = res?.data?.error;
-    throw new ApiError(e?.code || 'NETWORK', res?.status || 0, e?.message || err.message);
+    // A request with no HTTP response is a transport/network failure. Once a
+    // response exists, preserve it as an HTTP error so the UI can explain the
+    // difference without exposing Axios' implementation message.
+    throw new ApiError(e?.code || (res ? 'HTTP_ERROR' : 'NETWORK'), res?.status || 0, e?.message || err.message);
   },
 );
 

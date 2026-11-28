@@ -43,7 +43,7 @@ export default function Register() {
         </Link>
         <h1>Create your account</h1>
         <p className="auth-intro">One account for booking tickets and hosting events.</p>
-        {err && <p className="alert danger" style={{ marginTop: 16 }}>{err}</p>}
+        {err && <p className="alert danger" role="alert" style={{ marginTop: 16 }}>{err}</p>}
         <form onSubmit={onSubmit} className="stack auth-form register-form">
           <label>Name<input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required /></label>
           <label>Email<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
