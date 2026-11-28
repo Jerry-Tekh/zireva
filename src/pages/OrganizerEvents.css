@@ -1,0 +1,25 @@
+.organizer-events-page {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  width: 100%;
+}
+.organizer-events-page > .section {
+  min-width: 0;
+  max-width: 100%;
+}
+.organizer-events-page .organizer-event-filters,
+.organizer-events-page .organizer-performance-table {
+  min-width: 0;
+  max-width: 100%;
+}
+.organizer-events-page .organizer-performance-table {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.organizer-events-page .organizer-performance-table th[scope="row"] strong,
+.organizer-events-page .organizer-performance-table th[scope="row"] .mono {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

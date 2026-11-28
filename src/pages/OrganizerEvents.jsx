@@ -6,6 +6,7 @@ import { EVENT_STATUSES } from '../lib/eventForms';
 import { messageFor } from '../lib/errors';
 import Pagination from '../components/Pagination.jsx';
 import { EventCardsSkeleton } from '../components/LoadingSkeleton.jsx';
+import './OrganizerEvents.css';
 
 const PAGE_SIZE = 20;
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
