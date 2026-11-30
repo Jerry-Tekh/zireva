@@ -4,6 +4,7 @@ import { useAuth } from './lib/auth.jsx';
 import Browse from './pages/Browse.jsx';
 import EventDetail from './pages/EventDetail.jsx';
 import Confirmation from './pages/Confirmation.jsx';
+import PaymentCallback from './pages/PaymentCallback.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Account from './pages/Account.jsx';
@@ -79,7 +80,7 @@ export default function App() {
   }, [pathname]);
   const landingRoute = pathname === '/';
   const authRoute = pathname === '/login' || pathname === '/register';
-  const eventRoute = pathname.startsWith('/events/') || pathname.startsWith('/orders/');
+  const eventRoute = pathname.startsWith('/events/') || pathname.startsWith('/orders/') || pathname === '/payment/callback';
   const dashboardRoute = ['/dashboard', '/account', '/tickets', '/scan', '/admin/overview', '/admin/users'].includes(pathname)
     || pathname.startsWith('/organizer');
   return (
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="/" element={<Browse />} />
           <Route path="/events/:id" element={<EventDetail />} />
           <Route path="/orders/:id" element={<Confirmation />} />
+          <Route path="/payment/callback" element={<PaymentCallback />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route element={<RequireAuth><DashboardLayout /></RequireAuth>}>

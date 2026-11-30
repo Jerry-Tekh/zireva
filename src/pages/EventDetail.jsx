@@ -4,9 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { apiGet } from '../lib/api';
 import { messageFor } from '../lib/errors';
 import { heroFor } from '../lib/images';
+import { money } from '../lib/money';
 import Checkout from '../features/checkout/Checkout.jsx';
-
-const money = (cents) => `$${(Number(cents ?? 0) / 100).toFixed(2)}`;
 
 function dateParts(value) {
   if (!value) return null;

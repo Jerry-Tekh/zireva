@@ -3,8 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { apiGet } from '../lib/api';
 import QrCode from '../components/QrCode.jsx';
 import { LoadingSkeleton } from '../components/LoadingSkeleton.jsx';
-
-const money = (c) => `$${(c / 100).toFixed(2)}`;
+import { money } from '../lib/money';
 
 export default function Confirmation() {
   const { id } = useParams();
@@ -37,7 +36,7 @@ export default function Confirmation() {
       <div className="order-state-page"><section className="panel order-state-card">
         <span className="badge">Processing</span>
         <h1>Finalizing your order…</h1>
-        <p className="muted">Reversing the charge and minting your tickets. This only takes a moment.</p>
+        <p className="muted">We’re confirming payment and preparing your tickets. This only takes a moment.</p>
       </section></div>
     );
   }

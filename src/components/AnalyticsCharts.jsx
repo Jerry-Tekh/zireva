@@ -8,12 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-
-const money = (cents) => `$${(cents / 100).toFixed(2)}`;
-const compactMoney = (cents) => `$${new Intl.NumberFormat('en-US', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-}).format(cents / 100)}`;
+import { money, compactMoney } from '../lib/money';
 const number = (value) => new Intl.NumberFormat('en-US').format(value);
 const dateLabel = (date) => new Date(`${date}T00:00:00.000Z`).toLocaleDateString('en-US', {
   month: 'short',

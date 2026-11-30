@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiGet } from '../lib/api';
 import { heroFor } from '../lib/images';
+import { money } from '../lib/money';
 import { listMyRefundRequests, requestRefund } from '../lib/refundApi';
 import { messageFor } from '../lib/errors';
 import QrCode from '../components/QrCode.jsx';
 import { RowsSkeleton, TicketWalletSkeleton } from '../components/LoadingSkeleton.jsx';
 import './MyTickets.css';
 
-const money = (cents) => `$${(cents / 100).toFixed(2)}`;
 const dateTime = (value) => {
   if (!value) return 'Date unavailable';
   const date = new Date(value);

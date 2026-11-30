@@ -7,9 +7,9 @@ import { messageFor } from '../lib/errors';
 import Pagination from '../components/Pagination.jsx';
 import { EventCardsSkeleton } from '../components/LoadingSkeleton.jsx';
 import './OrganizerEvents.css';
+import { money } from '../lib/money';
 
 const PAGE_SIZE = 20;
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 function reportingWindow() {
   const today = new Date();
@@ -87,7 +87,7 @@ export default function OrganizerEvents() {
                 <span className="organizer-performance-date">{startsLabel(event.startsAt)}</span>
               </td>
               <td>{event.ticketsSold}</td><td>{event.capacityRemaining} / {event.capacity}</td>
-              <td>{money.format(event.netRevenueCents / 100)}</td>
+              <td>{money(event.netRevenueCents)}</td>
               <td><Link to={`/organizer/events/${event.id}`} className="btn ghost">Manage</Link></td>
             </tr>)}</tbody>
           </table>

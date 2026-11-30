@@ -23,8 +23,7 @@ import { eventAnalytics } from '../lib/analyticsApi';
 import Pagination from '../components/Pagination.jsx';
 import DailyAnalytics from '../components/DailyAnalytics.jsx';
 import './OrganizerEventAnalytics.css';
-
-const money = (c) => `$${(c / 100).toFixed(2)}`;
+import { money, minorUnitLabel } from '../lib/money';
 const PAGE_SIZE = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -357,7 +356,7 @@ export default function OrganizerEvent() {
               });
             }} className="form-grid">
               <label>Name<input value={value('name', c.name)} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, name: e.target.value } }))} /></label>
-              <label>Price<input type="number" value={value('priceCents', c.price_cents)} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, priceCents: e.target.value } }))} /></label>
+              <label>{minorUnitLabel}<input type="number" value={value('priceCents', c.price_cents)} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, priceCents: e.target.value } }))} /></label>
               <label>Total<input type="number" value={value('totalQuantity', c.total_quantity)} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, totalQuantity: e.target.value } }))} /></label>
               <label>Max<input type="number" min="1" value={value('maxPerCustomer', c.max_per_customer)} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, maxPerCustomer: e.target.value } }))} /></label>
               <label>Sales open<input type="datetime-local" value={value('salesOpenAt', toDateTimeLocal(c.sales_open_at))} onChange={(e) => setCategoryEdits((p) => ({ ...p, [c.id]: { ...edit, salesOpenAt: e.target.value } }))} /></label>
@@ -377,7 +376,7 @@ export default function OrganizerEvent() {
           <h2 style={{ marginTop: 6 }}>Add category</h2>
         </div>
         <label style={{ flex: '1 1 160px' }}>Category name<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
-        <label>Price (cents)<input type="number" value={price} onChange={(e) => setPrice(e.target.value)} required /></label>
+        <label>{minorUnitLabel}<input type="number" value={price} onChange={(e) => setPrice(e.target.value)} required /></label>
         <label>Quantity<input type="number" value={qty} onChange={(e) => setQty(e.target.value)} required /></label>
         <label>Max per customer<input type="number" min="1" value={maxPerCustomer} onChange={(e) => setMaxPerCustomer(e.target.value)} placeholder="10" /></label>
         <label>Sales open<input type="datetime-local" value={salesOpenAt} onChange={(e) => setSalesOpenAt(e.target.value)} /></label>

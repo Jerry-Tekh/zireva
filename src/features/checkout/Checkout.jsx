@@ -4,9 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { apiGet, apiPost } from '../../lib/api';
 import { cancelReservation, getReservation } from '../../lib/reservationApi';
 import { messageFor } from '../../lib/errors';
+import { money } from '../../lib/money';
 import Countdown from '../../components/Countdown.jsx';
-
-const money = (c) => `$${(c / 100).toFixed(2)}`;
 
 export default function Checkout({ category, onClose }) {
   const navigate = useNavigate();
@@ -14,8 +13,11 @@ export default function Checkout({ category, onClose }) {
   const [qty, setQty] = useState(1);
   const [reservation, setReservation] = useState(null);
   const [orderId, setOrderId] = useState(null);
+  const [startingPayment, setStartingPayment] = useState(false);
   const [err, setErr] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+  const paymentRequestInFlight = useRef(false);
+  const orderIdempotencyKey = useRef(null);
 
   const maxQty = useMemo(
     () => Math.max(1, Math.min(category.max_per_customer ?? 10, category.available_quantity ?? 1)),
@@ -39,16 +41,33 @@ export default function Checkout({ category, onClose }) {
     try {
       const r = await apiPost('/reservations',
         { categoryId: category.id, quantity: qty, holder: { kind: 'guest', email } }, { idempotency: true });
+      orderIdempotencyKey.current = null;
       setReservation(r.reservation);
     } catch (e) { setErr(messageFor(e)); }
   }
 
   async function pay() {
+    if (paymentRequestInFlight.current) return;
+    paymentRequestInFlight.current = true;
+    setStartingPayment(true);
     setErr(null);
     try {
-      const r = await apiPost('/orders', { reservationId: liveReservation.id }, { idempotency: true });
+      orderIdempotencyKey.current ||= crypto.randomUUID();
+      const r = await apiPost('/orders', { reservationId: liveReservation.id }, { idempotencyKey: orderIdempotencyKey.current });
+      if (r.authorizationUrl) {
+        window.location.assign(r.authorizationUrl);
+        return;
+      }
+      if (r.order.status === 'paid') {
+        navigate(`/orders/${r.order.id}`);
+        return;
+      }
       setOrderId(r.order.id);
     } catch (e) { setErr(messageFor(e)); }
+    finally {
+      paymentRequestInFlight.current = false;
+      setStartingPayment(false);
+    }
   }
 
   async function cancelHold() {
@@ -59,6 +78,7 @@ export default function Checkout({ category, onClose }) {
       await cancelReservation(reservation.id);
       setReservation(null);
       setOrderId(null);
+      orderIdempotencyKey.current = null;
     } catch (e) {
       setErr(messageFor(e));
     } finally {
@@ -73,7 +93,7 @@ export default function Checkout({ category, onClose }) {
     refetchInterval: (q) => (['held', 'paying'].includes(q.state.data?.status) ? 1500 : false),
   });
   const liveReservation = reservationQuery.data ?? reservation;
-  const canPay = liveReservation?.status === 'held';
+  const canPay = ['held', 'paying'].includes(liveReservation?.status);
 
   const poll = useQuery({
     queryKey: ['order', orderId],
@@ -141,13 +161,13 @@ export default function Checkout({ category, onClose }) {
             </div>
             {canPay ? (
               <p className="alert" style={{ fontSize: '0.9rem' }}>
-                Hold expires in <span className="mono"><Countdown deadline={liveReservation.expires_at} onExpire={() => { setReservation(null); setErr('Your hold expired. Please start again.'); }} /></span>
+                {liveReservation.status === 'paying' ? 'Payment window ends in ' : 'Hold expires in '}<span className="mono"><Countdown deadline={liveReservation.status === 'paying' ? liveReservation.payment_deadline : liveReservation.expires_at} onExpire={() => { setReservation(null); setErr('Your hold expired. Please start again.'); }} /></span>
               </p>
             ) : (
               <p className="muted" style={{ fontSize: '0.9rem' }}>This hold is no longer payable. Start again to reserve fresh tickets.</p>
             )}
             <div style={{ display: 'flex', gap: 10 }}>
-              <button className="primary" onClick={pay} disabled={!canPay}>Pay {money(total)}</button>
+              <button className="primary" onClick={pay} disabled={!canPay || startingPayment}>{startingPayment ? 'Starting checkout…' : liveReservation.status === 'paying' ? 'Continue to payment' : `Pay ${money(total)}`}</button>
               <button className="ghost" onClick={cancelHold} disabled={cancelling}>{cancelling ? 'Cancelling…' : 'Cancel hold'}</button>
             </div>
           </div>

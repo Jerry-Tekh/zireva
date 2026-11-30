@@ -4,12 +4,12 @@ import { useQuery } from '@tanstack/react-query';
 import { platformAnalytics } from '../lib/analyticsApi';
 import { getHealth } from '../lib/systemApi';
 import { messageFor } from '../lib/errors';
+import { money } from '../lib/money';
 import DailyAnalytics from '../components/DailyAnalytics.jsx';
 import './AdminOverview.css';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const number = new Intl.NumberFormat('en-US');
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 function utcDateValue(date) {
   return date.toISOString().slice(0, 10);
@@ -184,7 +184,7 @@ export default function AdminOverview() {
         <>
           <div className="platform-metrics">
             <Metric label="Tickets sold" value={number.format(metrics.ticketsSold)} detail="Issued or used during this window" />
-            <Metric label="Net revenue" value={money.format(metrics.netRevenueCents / 100)} detail={`${money.format(metrics.grossRevenueCents / 100)} gross less ${money.format(metrics.refundedAmountCents / 100)} refunded`} />
+            <Metric label="Net revenue" value={money(metrics.netRevenueCents)} detail={`${money(metrics.grossRevenueCents)} gross less ${money(metrics.refundedAmountCents)} refunded`} />
             <Metric label="Attendance" value={number.format(metrics.attendance)} detail="Unique accepted ticket scans in this window" />
             <Metric label="Open refunds" value={number.format(metrics.openRefundRequests)} detail="Requests awaiting platform review" />
           </div>
@@ -210,7 +210,7 @@ export default function AdminOverview() {
             <div>
               <span className="eyebrow">Refund operations</span>
               <h2>{number.format(metrics.openRefundRequests)} open request{metrics.openRefundRequests === 1 ? '' : 's'}</h2>
-              <p className="muted">{money.format(metrics.refundedAmountCents / 100)} completed refunds in the selected reporting window.</p>
+              <p className="muted">{money(metrics.refundedAmountCents)} completed refunds in the selected reporting window.</p>
             </div>
             <Link className="btn ghost" to="/organizer#events">Review event operations</Link>
           </section>

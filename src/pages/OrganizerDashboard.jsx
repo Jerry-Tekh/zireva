@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { createEvent } from '../lib/organizerApi';
 import { eventPerformance } from '../lib/analyticsApi';
 import { messageFor } from '../lib/errors';
+import { money } from '../lib/money';
 import { EVENT_STATUSES, fromDateTimeLocal, optionalText } from '../lib/eventForms';
 import Pagination from '../components/Pagination.jsx';
 import EventPerformanceChart from '../components/EventPerformanceChart.jsx';
@@ -11,7 +12,6 @@ import { EventCardsSkeleton, SummarySkeleton } from '../components/LoadingSkelet
 import './OrganizerDashboardPerformance.css';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 function utcDateValue(date) {
   return date.toISOString().slice(0, 10);
@@ -218,7 +218,7 @@ export default function OrganizerDashboard() {
               <dl>
                 <div><dt>Tickets sold</dt><dd>{event.ticketsSold}</dd></div>
                 <div><dt>Capacity left</dt><dd>{event.capacityRemaining} / {event.capacity}</dd></div>
-                <div><dt>Net revenue</dt><dd>{money.format(event.netRevenueCents / 100)}</dd></div>
+                <div><dt>Net revenue</dt><dd>{money(event.netRevenueCents)}</dd></div>
               </dl>
               <Link to={`/organizer/events/${event.id}`} className="btn ghost">Manage event <span aria-hidden="true">→</span></Link>
             </article>
@@ -252,9 +252,9 @@ export default function OrganizerDashboard() {
                   </td>
                   <td>{event.ticketsSold}</td>
                   <td>{event.capacityRemaining} / {event.capacity}</td>
-                  <td>{money.format(event.grossRevenueCents / 100)}</td>
-                  <td>{money.format(event.refundedAmountCents / 100)}</td>
-                  <td><strong>{money.format(event.netRevenueCents / 100)}</strong></td>
+                  <td>{money(event.grossRevenueCents)}</td>
+                  <td>{money(event.refundedAmountCents)}</td>
+                  <td><strong>{money(event.netRevenueCents)}</strong></td>
                   <td><Link to={`/organizer/events/${event.id}`} className="btn ghost">Manage</Link></td>
                 </tr>
               ))}

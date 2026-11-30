@@ -1,17 +1,13 @@
 import { lazy, Suspense } from 'react';
 import { LoadingSkeleton } from './LoadingSkeleton.jsx';
 import './DailyAnalytics.css';
+import { money, compactMoney } from '../lib/money';
 
 const DailyBarChart = lazy(() => import('./AnalyticsCharts.jsx')
   .then((module) => ({ default: module.DailyBarChart })));
 const CategorySalesChart = lazy(() => import('./AnalyticsCharts.jsx')
   .then((module) => ({ default: module.CategorySalesChart })));
 
-const money = (cents) => `$${(cents / 100).toFixed(2)}`;
-const compactMoney = (cents) => `$${new Intl.NumberFormat('en-US', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-}).format(cents / 100)}`;
 const number = (value) => new Intl.NumberFormat('en-US').format(value);
 
 export default function DailyAnalytics({ daily, ticketCategories = [], showCategories = true }) {
