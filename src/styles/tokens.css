@@ -4144,3 +4144,111 @@ button.danger,
   .app-shell.has-dashboard .dashboard-content .organizer-mobile-event dl { gap: 7px; padding: 10px 0; }
   .app-shell.has-dashboard .dashboard-content .organizer-mobile-event dd { font-size: .7rem; }
 }
+
+/* Give page content a calmer rhythm while preserving compact navigation. */
+.app-shell:not(.landing-shell):not(.auth-shell) .app-main {
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px) 96px;
+}
+.app-shell:not(.landing-shell) .app-main > .page { gap: clamp(30px, 3.2vw, 44px); }
+.app-shell:not(.landing-shell) .page-hero { gap: 16px; }
+.app-shell:not(.landing-shell) .page-hero p { line-height: 1.72; }
+.app-shell.has-dashboard .dashboard-content > .page { gap: clamp(28px, 3vw, 40px); }
+.app-shell.has-dashboard .dashboard-content .page-hero { gap: 12px; }
+.app-shell.has-dashboard .dashboard-content .section { padding: 24px; }
+
+/* A taller feature image and more breathing room across the landing page. */
+.landing-shell .browse-page { gap: clamp(58px, 7vw, 76px); }
+.landing-shell .browse-hero-card { min-height: clamp(380px, 40vw, 500px); }
+.landing-shell .market-intro { gap: 16px; }
+.landing-shell .browse-section,
+.landing-shell .how-section,
+.landing-shell .audience-section { gap: 22px; }
+.landing-shell .section-heading > div { gap: 9px; }
+.landing-shell .category-section { gap: 22px; }
+.landing-shell .event-notes-section { gap: 22px; }
+@media (min-width: 681px) and (max-width: 1024px) {
+  .landing-shell .browse-hero-card { min-height: clamp(340px, 43vw, 420px); }
+}
+@media (max-width: 680px) {
+  .app-shell:not(.landing-shell):not(.auth-shell) .app-main { padding: 26px 16px 64px; }
+  .app-shell:not(.landing-shell):not(.auth-shell) .app-main > .page { gap: 26px; }
+  .app-shell.has-dashboard .dashboard-content { padding: 24px 16px 32px; }
+  .app-shell.has-dashboard .dashboard-content > .page { gap: 22px; }
+  .app-shell.has-dashboard .dashboard-content .section:not(.organizer-summary-card) { padding: 18px !important; }
+  .landing-shell .browse-page { gap: 44px; }
+  .landing-shell .browse-hero-card { min-height: clamp(290px, 62svh, 390px); }
+  .landing-shell .market-intro { gap: 13px; }
+  .landing-shell .browse-section,
+  .landing-shell .how-section,
+  .landing-shell .audience-section,
+  .landing-shell .category-section,
+  .landing-shell .event-notes-section { gap: 18px; }
+}
+
+/* Let desktop layouts use more of the canvas, with roomier type and rhythm. */
+@media (min-width: 1025px) {
+  :root { --maxw: 1360px; }
+  .app-shell:not(.landing-shell):not(.auth-shell) .app-main {
+    max-width: 1360px;
+    padding: 64px 40px 112px;
+  }
+  .app-shell:not(.landing-shell):not(.auth-shell) .app-main > .page { gap: 48px; }
+  .app-shell:not(.landing-shell):not(.auth-shell) .page-hero { gap: 19px; }
+  .app-shell:not(.landing-shell):not(.auth-shell) .page-hero h1 { font-size: clamp(2.2rem, 3.4vw, 3.1rem); }
+  .app-shell:not(.landing-shell):not(.auth-shell) .page-hero p { font-size: 1.1rem; line-height: 1.78; }
+  .app-shell:not(.landing-shell):not(.auth-shell) .section { padding: 28px; }
+  .app-shell.has-dashboard .dashboard-content { padding: clamp(48px, 5vw, 72px); }
+  .app-shell.has-dashboard .dashboard-content > .page { gap: 44px; }
+  .app-shell.has-dashboard .dashboard-content .section { padding: 28px; }
+
+  .landing-shell .app-header-inner,
+  .landing-shell .app-main { max-width: 1360px; }
+  .landing-shell .landing-footer-main,
+  .landing-shell .landing-footer-bottom { max-width: 1360px; margin-inline: auto; }
+  .landing-shell .app-main { padding-inline: 32px; }
+  .landing-shell .browse-page { gap: 84px; }
+  .landing-shell .browse-hero-card { min-height: clamp(440px, 40vw, 540px); }
+  .landing-shell .browse-hero-copy { right: 36px; bottom: 36px; left: 36px; gap: 13px; }
+  .landing-shell .browse-hero-copy h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .landing-shell .browse-hero-copy p { font-size: .86rem; }
+  .landing-shell .hero-slide-tag { min-height: 29px; padding-inline: 11px; font-size: .72rem; }
+  .landing-shell .hero-slide-action { min-height: 39px; padding-inline: 15px; font-size: .78rem; }
+  .landing-shell .market-intro { gap: 20px; }
+  .landing-shell .browse-section,
+  .landing-shell .how-section,
+  .landing-shell .audience-section,
+  .landing-shell .category-section,
+  .landing-shell .event-notes-section { gap: 28px; }
+  .landing-shell .section-heading h2,
+  .landing-shell .how-section h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+  .landing-shell .section-heading .eyebrow { font-size: .68rem; }
+  .landing-shell .section-heading .muted,
+  .landing-shell .explore-heading-copy p { font-size: .8rem; line-height: 1.65; }
+  .landing-shell .market-search { min-height: 50px; padding-inline: 16px 7px; }
+  .landing-shell .market-search input { height: 40px; font-size: .84rem; }
+  .landing-shell .market-search-submit { min-height: 38px; padding-inline: 16px; font-size: .78rem; }
+  .landing-shell .market-quick-links { gap: 9px; }
+  .landing-shell .market-quick-links button { min-height: 34px; padding-inline: 13px; font-size: .73rem; }
+  .landing-shell .market-carousel-track { gap: 14px; }
+  .landing-shell .market-carousel-track > * { flex-basis: clamp(270px, 28%, 340px); }
+  .landing-shell .market-event-copy { gap: 8px; padding: 15px; }
+  .landing-shell .market-event-copy h3 { font-size: .98rem; }
+  .landing-shell .market-event-copy p { font-size: .74rem; line-height: 1.55; }
+  .landing-shell .market-event-action { min-height: 30px; padding-inline: 11px; font-size: .72rem; }
+  .landing-shell .category-carousel .market-carousel-track > * { flex-basis: 176px; }
+  .landing-shell .category-card { min-height: 220px; }
+  .landing-shell .category-card span { font-size: .86rem; }
+  .landing-shell .category-card small { font-size: .68rem; }
+  .landing-shell .location-card { min-height: 220px; }
+  .landing-shell .location-card-copy strong { font-size: 1.05rem; }
+  .landing-shell .notes-carousel .market-carousel-track > * { flex-basis: clamp(300px, 32%, 390px); }
+  .landing-shell .event-note-copy { gap: 9px; padding: 15px; }
+  .landing-shell .event-note-copy h3 { font-size: .98rem; }
+  .landing-shell .event-note-copy p { font-size: .76rem; }
+}
+
+/* Keep supporting copy comfortably readable throughout the application. */
+.app-shell .page p {
+  font-size: max(1rem, 1em);
+  line-height: 1.7;
+}
