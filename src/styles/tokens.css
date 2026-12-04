@@ -4252,3 +4252,18 @@ button.danger,
   font-size: max(1rem, 1em);
   line-height: 1.7;
 }
+
+/* Keep the dashboard navigation pinned while the workspace content scrolls. */
+@media (min-width: 861px) {
+  .app-shell.has-dashboard .dashboard-layout { overflow: visible; }
+  .app-shell.has-dashboard .dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
